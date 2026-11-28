@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order status | Frenchys</title><meta name="description" content="Check the status of your Frenchys order."><meta name="robots" content="noindex"><meta name="theme-color" content="#3355ff"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--bg:#f7f8fc;--ink:#12162b;--muted:#5b6278;--line:#dfe3ef;--accent:#3355ff;--on:#fff;--surface:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--ink:#f2f5ff;--muted:#98a1b8;--line:#232b45;--surface:#0f1424}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 'Manrope',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:2rem 1.2rem 4rem}h1{font-size:2rem;line-height:1.15}h2{margin-top:2rem}a{color:var(--accent)}.back{display:inline-block;margin-bottom:1rem;font-weight:700}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:0;border-radius:999px;padding:.8rem 1.4rem;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+input,select,textarea{width:100%;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;margin:.3rem 0 1rem}label{font-weight:600;display:block}
+.msg{font-weight:600}.ok{color:#2fa36b}.bad{color:#e5484d}.note{color:var(--muted);font-size:.9rem}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.r{display:flex;gap:.6rem;align-items:center;margin:.3rem 0}.r input{width:auto;margin:0}</style></head><body><main><a class="back" href="index.html">← Back to Frenchys</a><h1>Order status</h1><p>Enter the order number from your thank-you page.</p>
+<form id="f" novalidate><label for="o">Order number</label><input id="o" placeholder="FR-ABC123" autocomplete="off"><button class="btn" type="submit">Check status</button></form><p class="msg" id="m" role="status"></p></main><script>const SHEET_CSV='';/* Paste your Google Sheet's published CSV link here. Columns: order number, status, note. */
+const $=id=>document.getElementById(id);$('o').value=new URLSearchParams(location.search).get('o')||'';
+function parse(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);rows.push(r)}return rows}
+$('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('m'),id=$('o').value.trim().toUpperCase();
+if(!SHEET_CSV){m.textContent='Order tracking is not set up yet. Please email me for an update.';m.className='msg bad';return;}
+if(!id){m.textContent='Please enter your order number.';m.className='msg bad';return;}
+m.textContent='Checking…';m.className='msg';
+try{const t=await (await fetch(SHEET_CSV)).text(),row=parse(t).find(r=>(r[0]||'').trim().toUpperCase()===id);
+if(row){m.textContent='Status: '+(row[1]||'Received')+(row[2]?'. '+row[2]:'');m.className='msg ok';}else{m.textContent='I could not find that order number yet. It may take a little while to appear.';m.className='msg bad';}}
+catch(_){m.textContent='Couldn’t check right now. Please try again in a moment.';m.className='msg bad';}});</script></body></html>

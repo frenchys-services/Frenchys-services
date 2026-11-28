@@ -3,6 +3,9 @@
 <head>
 <!--
   CHANGELOG (update the footer text id="ver" and the meta below every time you change the site)
+  2.3  Nov 27, 2026  Terms and privacy page, real share image, brand brief, draft approval page, order status page, order numbers, personal referral codes, checklist signup, custom quote form, QR code, SEO article, accessibility fixes.
+  2.2  Nov 27, 2026  Add-ons, holiday sale banner with countdown, saved cart reminder, color palette tool, reviews form, message button, free chat booking, auto-confirmation email, Spanish link, deposit payment on thanks page.
+  2.1  Nov 27, 2026  Package finder quiz, TikTok welcome banner + order source tracking, bundle upsell and referral code in the cart, add to home screen.
   2.0  Nov 24, 2026  My work overhaul: featured project with rough-idea vs final slider, Try your business name playground, bento grid layout, Concept badges.
   1.9  Nov 24, 2026  Order form now checks the email address: rejects invalid emails and catches common typos (gmial.com, icloud.comp, .con) before sending.
   1.8  Nov 24, 2026  Interactive My work: filter chips, tilt cards, viewer with a mini example website (desktop/phone), logo and colors (backgrounds, business card, T-shirt, shop sign, copy colors), design process animation, and an Order something like this button. Project data lives in the PR list in the script.
@@ -16,15 +19,22 @@
   1.0  Original version
 -->
 <meta charset="utf-8">
-<meta name="version" content="2.0">
+<meta name="version" content="2.3">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Frenchys – Logo and web design in St. Petersburg, FL</title>
 <meta name="theme-color" content="#3355ff">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Frenchys">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Frenchys – Logo and web design in St. Petersburg, FL">
 <meta property="og:description" content="Clear pricing, fast turnaround and free revisions on every package. Order from anywhere.">
 <!-- SHARE IMAGE: replace YOUR-DOMAIN below with your real web address once the site is live (it must be a full https:// link), and upload og-image.png next to index.html. -->
-<meta property="og:image" content="https://YOUR-DOMAIN/og-image.png">
+<meta property="og:image" content="https://frenchys-services.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://frenchys-services.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Frenchys","description":"Logo and web design studio based in St. Petersburg, Florida, working with clients anywhere.","email":"frenchycollins2010@gmail.com","areaServed":"Worldwide","address":{"@type":"PostalAddress","addressLocality":"St. Petersburg","addressRegion":"FL","addressCountry":"US"},"priceRange":"$25-$300","serviceType":["Logo design","Web design"]}</script>
 <meta name="description" content="Frenchys is a logo and web design studio in St. Petersburg, Florida, working with clients anywhere. Clear pricing, fast turnaround and free revisions on every package.">
@@ -231,7 +241,27 @@ details.rv.in{animation-name:rise-soft}
 .pg input{width:100%;margin:.6rem 0;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
 .pg-out{display:flex;align-items:center;justify-content:center;gap:.8rem;min-height:120px;border-radius:16px;padding:1rem;margin:.4rem 0 1rem;overflow:hidden;transition:background .3s}
 .pg-out .mono{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;font-weight:700}.pg-out .nm{font-weight:700;line-height:1.1;overflow-wrap:anywhere}
-#wgrid{}
+.tkb{display:flex;align-items:center;justify-content:center;gap:.8rem;flex-wrap:wrap;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;font-weight:600;font-size:.92rem}.tkb[hidden]{display:none}
+.tkb a{background:var(--on-accent);color:var(--accent);border-radius:99px;padding:.3rem .9rem;text-decoration:none;font-weight:700}.tkb button{background:none;border:0;color:inherit;font-size:1.4rem;line-height:1;padding:0 .3rem}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.1rem;margin:0 0 1.4rem}.quiz h3{margin:0 0 .2rem}.quiz .qs{display:flex;flex-direction:column;gap:.5rem;margin:.8rem 0}
+.qopt{text-align:left;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;font:inherit;font-weight:600;cursor:pointer}.qopt:hover{border-color:var(--accent)}
+.qres{border:1.5px solid var(--accent);border-radius:14px;padding:1rem;margin:.8rem 0}.qres h4{margin:0 0 .4rem;font-size:1.1rem}.qrow{display:flex;gap:.6rem;flex-wrap:wrap}
+.ups{background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid var(--accent);border-radius:12px;padding:.7rem .9rem;margin:.6rem 0;font-size:.9rem;display:flex;gap:.6rem;align-items:center;justify-content:space-between}
+.promo{display:flex;gap:.5rem;margin:.6rem 0 0}.promo input{flex:1;min-width:0;padding:.6rem .8rem;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;text-transform:uppercase}
+.pm{font-size:.82rem;margin:.3rem 0 .6rem;color:var(--muted)}.pm.ok{color:#2fa36b}.pm.bad{color:#e5484d}
+.tkb.sale{background:#111;color:#ffd60a}.tkb.sale a{background:#ffd60a;color:#111}
+.tkb.rem{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}.tkb.rem .sb{background:var(--accent);color:var(--on-accent);border:0;border-radius:99px;padding:.3rem .9rem;font-weight:700;font-size:.9rem}.tkb.rem button.x{font-size:1.4rem}
+.ads{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.ads button{border:1.5px dashed var(--accent);background:transparent;color:var(--ink);border-radius:99px;padding:.35rem .8rem;font:inherit;font-size:.82rem;cursor:pointer}.ads button.on{background:var(--accent);color:var(--on-accent);border-style:solid}
+.rmad{background:none;border:0;color:var(--accent);margin-left:.6rem;font:inherit;cursor:pointer}
+.msgb{position:fixed;left:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:15;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:.8rem 1.1rem;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.msgp{position:fixed;left:1rem;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));z-index:16;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.5rem;display:flex;flex-direction:column;min-width:230px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.msgp[hidden]{display:none}.msgp a{padding:.7rem .9rem;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}.msgp a:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.sws{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.8rem 0}.sws button{aspect-ratio:1/1.25;border:1px solid var(--line);border-radius:12px;font:700 .62rem 'Manrope',sans-serif;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:.4rem 0}
+.rvf{margin-top:1rem}.rvf summary{cursor:pointer;font-weight:700}.rvf form{display:grid;gap:.6rem;margin-top:.8rem}.rvf input,.rvf select,.rvf textarea{padding:.7rem .9rem;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:var(--on-accent);padding:.6rem 1rem;z-index:100;border-radius:0 0 10px 0;font-weight:700}.skip:focus{left:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#qrbox{margin:.8rem auto;text-align:center}#qrbox img{background:#fff;padding:8px;border-radius:12px;width:200px;height:200px}
+#tips_list li{margin:.4rem 0}
+.acts2{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
 
 .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.2rem}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:.4rem 1.1rem;font-weight:600;font-size:.9rem;transition:background .2s,color .2s,border-color .2s}
@@ -305,7 +335,11 @@ h2.rv.in,.sub.rv.in,.note.rv.in,.about p.rv.in{animation-name:rise-soft}@keyfram
 </style>
 </head>
 <body>
+<a class="skip" href="#how">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--accent) 55%,#fff)"/><stop offset="1" style="stop-color:var(--accent)"/></linearGradient></defs></svg>
+<div class="tkb" id="tkb" role="status" hidden><span>Welcome from TikTok! Logos from $40, websites from $90.</span><a href="#shop" id="tkb_go">See packages</a><button type="button" id="tkb_x" aria-label="Dismiss">×</button></div>
+<div class="tkb sale" id="sale" hidden><span id="sale_t"></span><a href="#shop" id="sale_go">Use code</a></div>
+<div class="tkb rem" id="remind" hidden><span id="remind_t"></span><button type="button" class="sb" id="remind_go">View cart</button><button type="button" class="x" id="remind_x" aria-label="Dismiss">×</button></div>
 <header>
 <a class="logo" href="#top" aria-label="Frenchys home"><svg viewBox="0 0 146 40" height="36" role="img" aria-hidden="true"><g transform="translate(-5,-10) scale(0.22)"><ellipse cx="62" cy="200" rx="30" ry="6" fill="#e9c98a"/><path d="M58 198C56 170 62 140 68 114" fill="none" stroke="#c98b4a" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="#19c39a" stroke-width="7" stroke-linecap="round"><path d="M68 112Q50 90 32 102"/><path d="M68 112Q56 82 42 68"/><path d="M68 112Q70 78 68 58"/><path d="M68 112Q86 80 96 68"/><path d="M68 112Q48 108 34 126"/><path d="M68 112Q82 102 92 114"/></g></g><text x="24" y="26" font-family="Sora,Manrope,system-ui,sans-serif" font-size="22" font-weight="700" fill="currentColor" letter-spacing="-1">frenchys<tspan fill="#ffc233">.</tspan></text><path d="M26 32Q50 26 72 32T118 32" fill="none" stroke="#ffc233" stroke-width="2.4" stroke-linecap="round"/><path d="M26 37Q50 31 72 37T118 37" fill="none" stroke="#19c3d6" stroke-width="1.8" stroke-linecap="round"/><g transform="translate(61,-10) scale(0.22)"><ellipse cx="322" cy="200" rx="28" ry="6" fill="#e9c98a"/><g fill="none" stroke="#ff6fa5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M318 160L318 198"/><path d="M326 160L336 178L326 184"/></g><ellipse cx="322" cy="150" rx="18" ry="11" fill="#ff6fa5"/><path d="M308 148Q322 138 336 148Q322 158 308 148z" fill="#ff9cc2"/><path d="M338 146C352 140 350 122 338 118" fill="none" stroke="#ff6fa5" stroke-width="6" stroke-linecap="round"/><circle cx="336" cy="115" r="6" fill="#ff6fa5"/><path d="M333 116L324 123L335 121z" fill="#ffd0e1"/></g></svg></a>
 <nav><a href="#how">How it works</a><a href="#shop">Services</a><a href="#work">My work</a><a href="#faq">FAQ</a><a href="#about">About</a><a href="#updates">Updates</a><button class="cartbtn" id="open" aria-label="Open cart">Cart (<span id="count">0</span>)</button></nav>
@@ -335,13 +369,16 @@ h2.rv.in,.sub.rv.in,.note.rv.in,.about p.rv.in{animation-name:rise-soft}@keyfram
 </ol>
 <div class="card chk rv" style="--i:0"><h3>What to have ready</h3><ul><li>Your business name and what you do</li><li>The services you chose</li><li>Colors and styles you like</li><li>Your logo or photos, if you have them</li><li>Links to 2 or 3 designs you like</li><li>Your deadline, if you have one</li></ul></div>
 <a class="cta" href="#shop">See services</a></section>
-<section id="shop" hidden><h2>Services</h2><p class="sub">Not sure what a package means? Each one explains what you get and who it is for. Add what you need and send your order.</p><div class="grid" id="grid"></div><h3 class="cmph">Compare packages</h3><div class="cmpwrap" id="cmp"></div><p class="note">Every package includes free revisions. I confirm your packages, price and timeline by email before any payment, and work starts after a deposit of half the price.</p></section>
+<section id="shop" hidden><h2>Services</h2><p class="sub">Not sure what a package means? Each one explains what you get and who it is for. Add what you need and send your order.</p><div class="quiz" id="quiz"></div><div class="grid" id="grid"></div><h3 class="cmph">Compare packages</h3><div class="cmpwrap" id="cmp"></div><p class="note">Every package includes free revisions. I confirm your packages, price and timeline by email before any payment, and work starts after a deposit of half the price.</p></section>
 <section id="work"><h2>My work</h2><p class="sub">Concept projects for imaginary businesses. Drag the slider, try your own name, or tap a card to explore.</p>
 <div class="feat" id="feat"></div>
 <div class="pg"><h3>Try your business name</h3><p>Type a name and see it in one of my styles.</p><input id="pg_in" maxlength="24" placeholder="e.g. Sunny Side Cafe" aria-label="Your business name" autocomplete="off"><div class="chips" id="pg_st" role="group" aria-label="Choose a style"></div><div class="pg-out" id="pg_out"></div><button type="button" class="fbtn" id="pg_ord">Order a logo like this</button></div>
+<div class="pg" id="pal"><h3>Free color palette</h3><p>Pick your kind of business and tap a color to copy it.</p><div class="chips" id="pal_t" role="group" aria-label="Business type"></div><div class="sws" id="pal_s"></div><div class="qrow"><button type="button" class="fbtn alt" id="pal_n">Shuffle</button><button type="button" class="fbtn" id="pal_o">Get a logo in these colors</button></div><p class="pm" id="pal_m"></p></div>
 <div class="chips" id="chips" role="group" aria-label="Filter my work"><button class="chip on" data-f="all" type="button" aria-pressed="true">All</button><button class="chip" data-f="logo" type="button" aria-pressed="false">Logos</button><button class="chip" data-f="web" type="button" aria-pressed="false">Websites</button></div>
 <div class="grid" id="wgrid"></div></section>
 <section id="reviews" hidden><h2>What clients say</h2><div class="grid" id="rv_list"></div></section>
+<section id="cases" hidden><h2>Client stories</h2><div class="grid" id="cases_l"></div></section>
+<section id="tiktok" hidden><h2>Latest on TikTok</h2><div class="grid" id="tt_l"></div></section>
 <section id="faq"><h2>Questions and answers</h2><p class="sub">The things people ask most. Don’t see yours? Email me.</p>
 <div class="faq">
 <details class="rv" style="--i:0"><summary>How long does a project take?</summary><p>I work fast, and I confirm the exact timeline by email before any payment, based on the packages you pick and when you need it. If you have a deadline, add it to your order.</p></details>
@@ -355,10 +392,16 @@ h2.rv.in,.sub.rv.in,.note.rv.in,.about p.rv.in{animation-name:rise-soft}@keyfram
 </div></section>
 <section id="about"><h2>About and contact</h2>
 <div class="about"><ul class="facts"><li>Based in St. Petersburg, Florida</li><li>Clients anywhere in the world</li><li>Replies within a day</li><li>Free revisions on every package</li></ul><p>Frenchys is a logo and web design studio based in St. Petersburg, Florida, that works with clients anywhere. From a clean, memorable logo to a fast, mobile-ready website, every project is built around your brand, with clear pricing, quick turnaround, and free revisions on every package. Whether you run a local shop, an online business, or are just getting started, you can order from anywhere and everything is handled by email, start to finish.</p>
-<p>Questions or a custom request? Email <a href="mailto:frenchycollins2010@gmail.com">frenchycollins2010@gmail.com</a> and I’ll reply within a day.</p></div></section>
+<p>Questions or a custom request? Email <a href="mailto:frenchycollins2010@gmail.com">frenchycollins2010@gmail.com</a> and I’ll reply within a day.</p>
+<div class="acts2"><a class="fbtn" id="book_btn" href="#">Book a free 10-minute chat</a></div>
+<details class="rvf"><summary>Worked with me? Leave a review</summary><form id="rvf_f" novalidate><input name="rv_name" placeholder="Your name" autocomplete="name" aria-label="Your name"><select name="rv_rate" aria-label="Rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><textarea name="rv_text" rows="3" placeholder="How was it?" aria-label="Your review"></textarea><button type="submit" class="fbtn">Send review</button><p class="pm" id="rvf_m"></p></form></details>
+<details class="rvf"><summary>Need something custom? Ask for a quote</summary><form id="qt_f" novalidate><input name="q_name" placeholder="Your name" autocomplete="name" aria-label="Your name"><input name="q_email" type="email" placeholder="Your email" autocomplete="email" aria-label="Your email"><select name="q_budget" aria-label="Budget"><option>Budget: not sure yet</option><option>Under $100</option><option>$100 to $300</option><option>$300 to $600</option><option>$600 or more</option></select><textarea name="q_text" rows="4" placeholder="What do you need?" aria-label="What do you need?"></textarea><button type="submit" class="fbtn">Request a quote</button><p class="pm" id="qt_m"></p></form></details></div></section>
+<section id="tips"><h2>Free checklist</h2><p class="sub">10 things every new logo needs. Enter your email and I’ll show it right away.</p>
+<form id="tips_f" class="pg" novalidate><input type="email" id="tips_e" placeholder="you@example.com" autocomplete="email" aria-label="Your email"><button type="submit" class="fbtn">Show me the checklist</button><p class="pm" id="tips_m"></p></form>
+<ol id="tips_list" class="pg" hidden><li>It works in one color, black or white.</li><li>It is still readable at phone-icon size.</li><li>It is simple enough to remember.</li><li>It fits both a square and a wide shape.</li><li>Its colors have strong contrast.</li><li>Its font is easy to read.</li><li>It looks good on light and dark backgrounds.</li><li>It matches what you do and who it is for.</li><li>It looks different from your competitors.</li><li>It comes in files you can use on your website, social media, and print.</li></ol></section>
 <section id="updates"><h2>Updates</h2><p class="sub">Every change made to this site, newest first. You are on <b id="curv">v1.6</b>.</p><ol class="log" id="log"></ol></section>
 </main>
-<footer>© 2026 Frenchys · St. Petersburg, Florida, serving clients everywhere<br><small id="ver" class="ver">Version 2.0 · Updated Nov 24, 2026</small></footer>
+<footer>© 2026 Frenchys · St. Petersburg, Florida, serving clients everywhere<br><a href="legal.html">Terms and privacy</a> · <a href="blog/logo-cost.html">How much does a logo cost?</a> · <a href="#" id="qr_link">QR code</a><div id="qrbox" hidden></div><a href="#" id="es_link">Español</a> · <a href="#" id="a2hs">Add this site to your home screen</a> <span id="a2hs_msg" class="pm"></span><br><small id="ver" class="ver">Version 2.0 · Updated Nov 24, 2026</small></footer>
 
 <div class="wvb" id="wvb" hidden></div>
 <div class="wv" id="wv" hidden role="dialog" aria-modal="true" aria-label="Project viewer">
@@ -384,9 +427,13 @@ h2.rv.in,.sub.rv.in,.note.rv.in,.about p.rv.in{animation-name:rise-soft}@keyfram
 <div id="wv_toast" role="status" aria-live="polite"></div>
 </div>
 <button class="fab" id="fab" type="button" aria-label="View cart"></button>
+<button type="button" class="msgb" id="msgb" aria-expanded="false">Message</button><div class="msgp" id="msgp" hidden></div>
 <aside id="drawer" aria-label="Shopping cart">
 <div class="row"><h2 style="font-size:1.2rem">Your cart</h2><button class="add" id="close">Close</button></div>
 <div id="items"></div>
+<div id="upsell"></div>
+<div class="ads" id="addons" aria-label="Add-ons"></div>
+<div class="promo"><input id="promo" placeholder="Referral code" autocomplete="off" aria-label="Referral code"><button type="button" class="add" id="promo_go">Apply</button></div><p id="promo_msg" class="pm"></p>
 <div class="row"><strong>Total</strong><strong id="total">$0</strong></div>
 <form id="orderform" novalidate>
 <label class="fld">Your name<input id="f_name" name="name" autocomplete="name" required></label>
@@ -399,8 +446,10 @@ h2.rv.in,.sub.rv.in,.note.rv.in,.about p.rv.in{animation-name:rise-soft}@keyfram
 <label class="fld"><span>Colors and style you want <span class="opt">(optional)</span></span><input id="f_style" name="style" placeholder="e.g. navy and gold, modern, playful"></label>
 <label class="fld"><span>Your current website or social page <span class="opt">(optional)</span></span><input id="f_site" name="site" inputmode="url" placeholder="https://..."></label>
 <label class="fld"><span>Deadline <span class="opt">(optional)</span></span><input id="f_deadline" name="deadline" placeholder="e.g. by December 20"></label>
+<details class="rvf"><summary>Brand brief <span class="opt">(optional, helps me get it right)</span></summary><label class="fld"><span>What you do and who it is for</span><input id="b_what"></label><label class="fld"><span>Brands or competitors you admire</span><input id="b_like"></label><label class="fld"><span>Three words for the vibe</span><input id="b_vibe" placeholder="e.g. bold, friendly, clean"></label><label class="fld"><span>Anything to avoid</span><input id="b_avoid"></label></details>
 <label class="fld"><span>Anything else I should know? <span class="opt">(optional)</span></span><textarea id="f_notes" name="notes" rows="3"></textarea></label>
 <input type="text" id="f_honey" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<p style="font-size:.8rem;color:var(--muted);margin:.4rem 0">By sending, you agree to the <a href="legal.html" target="_blank" rel="noopener">terms</a>.</p>
 <button class="checkout" id="co" type="submit">Send order</button>
 </form>
 <p id="msg" role="status" aria-live="polite"></p>
@@ -445,11 +494,23 @@ function bump(b){const c=$('open'),n=$('count');
 [[c,'pop'],[n,'tick'],[$('fab'),'pop']].forEach(([el,k])=>{el.classList.remove(k);void el.offsetWidth;el.classList.add(k);});
 clearTimeout(b._t);b._o=b._o||b.textContent;b.textContent='Added \u2713';b.classList.add('added');
 b._t=setTimeout(()=>{b.textContent=b._o;b.classList.remove('added');},1200);}
+const AD=[{n:'Rush delivery',p:30},{n:'Extra page',p:25},{n:'Social media kit',p:35},{n:'Brand color guide',p:20}];
+const adds=[];
+try{const sv=JSON.parse(localStorage.getItem('frenchys_cart')||'null');if(sv){(sv.c||[]).forEach(i=>{if(P[i])cart.push(i);});(sv.a||[]).forEach(i=>{if(AD[i]&&!adds.includes(i))adds.push(i);});}}catch(_){}
+const restored=cart.length;
+function renderAds(){$('addons').innerHTML=cart.length?AD.map((a,i)=>'<button type="button" data-ad="'+i+'" class="'+(adds.includes(i)?'on':'')+'">'+(adds.includes(i)?'✓ ':'+ ')+a.n+' $'+a.p+'</button>').join(''):'';}
+let promo=null;const CODES={FRIEND10:{pct:10,label:'Referral code FRIEND10'}};
+const discOf=t=>promo?Math.round(t*promo.pct/100):0;
+const IS=P.findIndex(x=>x.n==='Starter Site'),IB=P.findIndex(x=>x.n==='Logo and Site Bundle');
+const IL=P.findIndex(x=>x.n==='Logo Design');
+function renderUps(){const a=cart.includes(IS)&&cart.includes(IL)&&!cart.includes(IB);
+$('upsell').innerHTML=a?'<div class="ups"><span><b>Save $'+(P[IS].p+P[IL].p-P[IB].p)+'</b> with the Logo and Site Bundle.</span><button type="button" class="add" id="ups_go">Switch</button></div>':'';}
 function render(){
+if(!cart.length)adds.length=0;
 $('count').textContent=cart.length;
 $('open').setAttribute('aria-label','Open cart, '+cart.length+(cart.length===1?' item':' items'));
-const tt=cart.reduce((s,i)=>s+P[i].p,0);setTotal(tt);const fab=$('fab');fab.textContent='View cart ('+cart.length+') \u00b7 $'+tt;fab.classList.toggle('show',cart.length>0);
-$('items').innerHTML=cart.length?cart.map((i,k)=>`<div class="line"><span>${P[i].n}</span><span>$${P[i].p}<button class="rm" data-k="${k}" aria-label="Remove ${P[i].n}">Remove</button></span></div>`).join(''):'<p class="empty">Your cart is empty. Add a package to get started.</p>';}
+const sub=cart.reduce((s,i)=>s+P[i].p,0)+adds.reduce((s,i)=>s+AD[i].p,0),disc=discOf(sub),tt=sub-disc;setTotal(tt);const fab=$('fab');fab.textContent='View cart ('+cart.length+') \u00b7 $'+tt;fab.classList.toggle('show',cart.length>0);
+$('items').innerHTML=cart.length?cart.map((i,k)=>`<div class="line"><span>${P[i].n}</span><span>$${P[i].p}<button class="rm" data-k="${k}" aria-label="Remove ${P[i].n}">Remove</button></span></div>`).join('')+adds.map(i=>'<div class="line"><span>'+AD[i].n+'</span><span>$'+AD[i].p+'<button type="button" class="rmad" data-ad="'+i+'" aria-label="Remove '+AD[i].n+'">Remove</button></span></div>').join('')+(disc?'<div class="line"><span>'+promo.label+'</span><span>-$'+disc+'</span></div>':''):'<p class="empty">Your cart is empty. Add a package to get started.</p>';renderUps();renderAds();try{localStorage.setItem('frenchys_cart',JSON.stringify({c:cart,a:adds}));}catch(_){}}
 document.addEventListener('click',e=>{
 const a=e.target.closest('.add[data-i]');if(a){cart.push(+a.dataset.i);render();bump(a);}
 const r=e.target.closest('.rm');if(r){cart.splice(+r.dataset.k,1);render();}});
@@ -516,10 +577,10 @@ const ep=emailProblem(email);
 if(ep&&(ep.hard||warnedEmail!==email.toLowerCase())){$('f_email').parentNode.classList.add('bad');setErr(ep.msg);if(!ep.hard)warnedEmail=email.toLowerCase();$('f_email').focus();return;}
 if($('f_honey').value)return;
 const list=cart.map(i=>'- '+P[i].n+' ($'+P[i].p+')').join('\n');
-const total=cart.reduce((s,i)=>s+P[i].p,0);const picked=cart.map(i=>({n:P[i].n,p:P[i].p}));
+const oid='FR-'+Date.now().toString(36).toUpperCase().slice(-6),sub0=cart.reduce((s,i)=>s+P[i].p,0)+adds.reduce((s,i)=>s+AD[i].p,0),disc0=discOf(sub0),total=sub0-disc0;const picked=cart.map(i=>({n:P[i].n,p:P[i].p}));adds.forEach(i=>picked.push({n:AD[i].n,p:AD[i].p}));if(disc0)picked.push({n:promo.label,p:-disc0});
 const btn=$('co');btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>Sending…';
 try{
-const fields={_subject:'Order from Frenchys',_template:'table',_captcha:'false',name:name,email:email,business:biz||'(not given)',order:list,total:'$'+total,design_links:links||'(none)',colors_and_style:style||'(none)',current_site:site||'(none)',deadline:deadline||'(none)',notes:notes||'(none)'};
+const fields={_subject:'Order from Frenchys',_template:'table',_captcha:'false',name:name,email:email,business:biz||'(not given)',order:list,total:'$'+total,design_links:links||'(none)',colors_and_style:style||'(none)',current_site:site||'(none)',deadline:deadline||'(none)',notes:notes||'(none)',promo:promo?promo.code+' (-$'+disc0+')':'(none)',traffic_source:SRC||'direct',order_id:oid,brand_brief:briefText(),add_ons:adds.length?adds.map(i=>AD[i].n+' ($'+AD[i].p+')').join(', '):'(none)',_autoresponse:'Hi! Thanks for your Frenchys order. I got it and will email you within a day to confirm your packages, the price, and the timeline. Work starts after a deposit of half the price. Talk soon!'};
 if(files.length){await sendWithFiles(fields);}
 else{
 const fd=new FormData();for(const k in fields)fd.append(k,fields[k]);
@@ -530,8 +591,8 @@ if(!(res.ok&&(data.success===true||data.success==='true')))throw new Error(data.
 }
 $('donetxt').textContent='Thanks, '+name+'! Your order for $'+total+' is in. I’ll reply to '+email+'.';
 form.hidden=true;$('done').hidden=false;setErr('');
-cart.length=0;render();form.reset();files.length=0;renderFiles();
-try{sessionStorage.setItem('frenchys_order',JSON.stringify({name:name,email:email,items:picked,total:total}));}catch(_){}
+cart.length=0;adds.length=0;promo=null;$('promo').value='';$('promo_msg').textContent='';render();form.reset();files.length=0;renderFiles();
+try{sessionStorage.setItem('frenchys_order',JSON.stringify({id:oid,name:name,email:email,items:picked,total:total}));}catch(_){}
 location.href='thanks.html?value='+total;
 }catch(err){
 const why=(err&&err.name==='AbortError'?'timed out after 15 seconds':String(err&&err.message||err)).replace(/[<>&]/g,'');
@@ -666,6 +727,90 @@ if(n&&!bz.value.trim())bz.value=n;
 if(cart.includes(LI)){toast('Logo Design is already in your cart',true);return;}
 cart.push(LI);render();bump(this);toast('Added Logo Design to your cart',true);};
 paintPG();
+const GC='';if(GC){const g=document.createElement('script');g.async=true;g.dataset.goatcounter='https://'+GC+'.goatcounter.com/count';g.src='https://gc.zgo.at/count.js';document.head.appendChild(g);}
+const qs=new URLSearchParams(location.search);let SRC=(qs.get('ref')||qs.get('src')||qs.get('utm_source')||qs.get('source')||'').toLowerCase().slice(0,30);
+try{if(SRC)sessionStorage.setItem('frenchys_src',SRC);else SRC=sessionStorage.getItem('frenchys_src')||'';}catch(_){}
+if(SRC==='tiktok')$('tkb').hidden=false;
+$('tkb_x').onclick=()=>$('tkb').hidden=true;$('tkb_go').onclick=()=>{$('shop').hidden=false;$('tkb').hidden=true;};
+$('promo_go').onclick=()=>{const c=$('promo').value.trim().toUpperCase(),pm=$('promo_msg');if(!c)return;
+const cc=CODES[c]||(/^REF-[A-Z0-9]{2,14}$/.test(c)?{pct:10,label:'Referral code '+c}:null);
+if(cc&&(!cc.until||Date.now()<cc.until)){promo=Object.assign({code:c},cc);pm.textContent='Code applied: '+cc.pct+'% off.';pm.className='pm ok';}else{promo=null;pm.textContent='That code isn’t valid.';pm.className='pm bad';}render();};
+$('upsell').addEventListener('click',e=>{if(!e.target.closest('#ups_go'))return;cart.splice(cart.indexOf(IS),1);cart.splice(cart.indexOf(IL),1);cart.push(IB);render();});
+const TREE={start:{q:'What do you need?',o:[['A logo','logo'],['A website','web'],['An online store','=Online Store'],['Help with my current site','fix']]},
+logo:{q:'Do you also need a website?',o:[['Yes, both','=Logo and Site Bundle'],['Just the logo','=Logo Design']]},
+web:{q:'How big should it be?',o:[['One page','=Landing Page'],['A few pages: Home, About, Contact','=Starter Site'],['5 pages with a contact form','=Business Site']]},
+fix:{q:'What kind of help?',o:[['A one-time fix','=Quick Fix'],['Ongoing monthly help','=Monthly Care']]}};
+let qpath=['start'],qres=null;
+function paintQ(){const q=$('quiz');
+if(qres!==null){const x=P[qres];q.innerHTML='<h3>Not sure what you need?</h3><div class="qres"><h4>Best fit: '+x.n+' · $'+x.p+'</h4><p>'+x.m+'</p><p><b>Good for:</b> '+x.g+'</p></div><div class="qrow"><button type="button" class="fbtn" data-add="'+qres+'">Add to cart</button><button type="button" class="fbtn alt" data-reset="1">Start over</button></div>';return;}
+const n=TREE[qpath[qpath.length-1]];
+q.innerHTML='<h3>Not sure what you need?</h3><p>Answer a quick question and I\'ll point you to the right package.</p><p><b>'+n.q+'</b></p><div class="qs">'+n.o.map(o=>'<button type="button" class="qopt" data-n="'+o[1]+'">'+o[0]+'</button>').join('')+'</div>'+(qpath.length>1?'<button type="button" class="fbtn alt" data-back="1">Back</button>':'');}
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.n){const v=b.dataset.n;if(v[0]==='=')qres=P.findIndex(x=>x.n===v.slice(1));else qpath.push(v);paintQ();}
+else if(b.dataset.back){qpath.pop();paintQ();}
+else if(b.dataset.reset){qpath=['start'];qres=null;paintQ();}
+else if(b.dataset.add){cart.push(+b.dataset.add);render();bump(b);b.textContent='Added ✓';}});
+paintQ();
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;});
+$('a2hs').onclick=e=>{e.preventDefault();if(dip){dip.prompt();dip=null;return;}
+$('a2hs_msg').textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'Tap the Share button, then Add to Home Screen.':'Open your browser menu, then tap Add to Home screen.';};
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+$('addons').addEventListener('click',e=>{const b=e.target.closest('[data-ad]');if(!b)return;const i=+b.dataset.ad,k=adds.indexOf(i);if(k<0)adds.push(i);else adds.splice(k,1);render();});
+$('items').addEventListener('click',e=>{const b=e.target.closest('.rmad');if(!b)return;const k=adds.indexOf(+b.dataset.ad);if(k>=0)adds.splice(k,1);render();});
+const SALE={code:'HOLIDAY15',pct:15,end:new Date('2026-11-30T23:59:59').getTime()};
+CODES[SALE.code]={pct:SALE.pct,label:'Holiday sale '+SALE.code,until:SALE.end};
+function tickSale(){const ms=SALE.end-Date.now(),b=$('sale');if(ms<=0){b.hidden=true;return;}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);$('sale_t').textContent='Holiday sale: '+SALE.pct+'% off with code '+SALE.code+'. Ends in '+(d?d+'d ':'')+h+'h '+m+'m.';b.hidden=false;}
+tickSale();setInterval(tickSale,30000);
+$('sale_go').onclick=()=>{$('shop').hidden=false;$('promo').value=SALE.code;$('promo_go').click();};
+if(restored){$('remind_t').textContent='You still have '+restored+' item'+(restored>1?'s':'')+' in your cart.';$('remind').hidden=false;}
+$('remind_go').onclick=()=>{$('remind').hidden=true;$('open').click();};$('remind_x').onclick=()=>$('remind').hidden=true;
+const MSG={sms:'',ig:'',tt:''},BOOK='';
+const bookHref=BOOK||'mailto:'+TO+'?subject='+encodeURIComponent('Free 10-minute chat')+'&body='+encodeURIComponent('Hi! I’d like a free 10-minute chat. Good times for me:\n');
+const ml=[['Email me','mailto:'+TO]];if(MSG.sms)ml.push(['Text me','sms:'+MSG.sms]);if(MSG.ig)ml.push(['Instagram DM','https://ig.me/m/'+MSG.ig]);if(MSG.tt)ml.push(['TikTok','https://www.tiktok.com/@'+MSG.tt]);ml.push(['Book a free 10-minute chat',bookHref]);
+$('msgp').innerHTML=ml.map(x=>'<a href="'+x[1]+'"'+(/^https/.test(x[1])?' target="_blank" rel="noopener"':'')+'>'+x[0]+'</a>').join('');
+$('book_btn').href=bookHref;if(/^https/.test(bookHref))$('book_btn').target='_blank';
+$('msgb').onclick=e=>{e.stopPropagation();const o=$('msgp').hidden;$('msgp').hidden=!o;$('msgb').setAttribute('aria-expanded',o);};
+document.addEventListener('click',e=>{if(!e.target.closest('#msgp,#msgb')){$('msgp').hidden=true;$('msgb').setAttribute('aria-expanded',false);}});
+$('rvf_f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),m=$('rvf_m'),name=f.rv_name.value.trim(),text=f.rv_text.value.trim();
+if(!name||!text){m.textContent='Please add your name and a few words.';m.className='pm bad';return;}
+b.disabled=true;m.textContent='Sending…';m.className='pm';
+try{const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'New review to approve',_template:'table',_captcha:'false',name:name,rating:f.rv_rate.value+' of 5',review:text})});
+const d=await r.json().catch(()=>({}));if(r.ok&&(d.success===true||d.success==='true')){f.reset();m.textContent='Thank you! I’ll read it and add it to the site.';m.className='pm ok';}else throw new Error(d.message||'failed');}
+catch(err){m.textContent='Couldn’t send that. Please email it to me instead.';m.className='pm bad';}b.disabled=false;});
+const PAL={Food:[['#C8102E','#F4A62A','#FFF1D6','#7A3E00','#1F8A4C'],['#2B1B17','#E07A1F','#F7E6C4','#8C2F1B','#5B7F3A'],['#FF5A36','#FFD166','#06D6A0','#073B4C','#FFF8E7']],
+Fitness:[['#111111','#FFD60A','#FFFFFF','#FF3B30','#2C2C2E'],['#0B132B','#1C2541','#3A506B','#5BC0BE','#F5F5F5'],['#FF6B00','#1A1A1A','#F2F2F2','#00C2A8','#7D7D7D']],
+Beauty:[['#B0125F','#FFE0EC','#F7B5CD','#3D0C2B','#FFF8FB'],['#C9A227','#1C1C1C','#F5EDE0','#8E6F3E','#E8D5B5'],['#9B5DE5','#F15BB5','#FEE440','#00BBF9','#FFF0F8']],
+Tech:[['#3355FF','#0B1020','#19C3D6','#F2F5FF','#FFC233'],['#6C63FF','#1A1A2E','#16213E','#E94560','#F5F5F7'],['#00C2A8','#0F172A','#38BDF8','#E2E8F0','#F97316']],
+Kids:[['#FF5A5F','#FFD23F','#3BCEAC','#0EAD69','#540D6E'],['#FF9F1C','#2EC4B6','#E71D36','#FFFFFF','#011627'],['#8338EC','#FF006E','#FFBE0B','#3A86FF','#FB5607']],
+Services:[['#1D4E89','#F6AE2D','#F2F2F2','#2F4858','#E4572E'],['#2A9D8F','#264653','#E9C46A','#F4A261','#E76F51'],['#14213D','#FCA311','#E5E5E5','#FFFFFF','#000000']]};
+let palT='Food',palI=0;
+function paintPal(){$('pal_s').innerHTML=PAL[palT][palI].map(h=>{const l=(parseInt(h.slice(1,3),16)*299+parseInt(h.slice(3,5),16)*587+parseInt(h.slice(5,7),16)*114)/1000;return '<button type="button" data-h="'+h+'" style="background:'+h+';color:'+(l>150?'#111':'#fff')+'">'+h+'</button>';}).join('');}
+$('pal_t').innerHTML=Object.keys(PAL).map((k,i)=>'<button type="button" class="chip'+(i?'':' on')+'" data-k="'+k+'">'+k+'</button>').join('');
+$('pal_t').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;palT=b.dataset.k;palI=0;$('pal_t').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));paintPal();});
+$('pal_n').onclick=()=>{palI=(palI+1)%PAL[palT].length;paintPal();};
+$('pal_s').addEventListener('click',async e=>{const b=e.target.closest('[data-h]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.h);$('pal_m').textContent='Copied '+b.dataset.h;}catch(_){$('pal_m').textContent=b.dataset.h;}});
+$('pal_o').onclick=function(){const st=$('f_style'),t='Colors: '+PAL[palT][palI].join(', ');st.value=st.value.trim()?st.value.trim()+' | '+t:t;
+if(cart.includes(IL)){$('pal_m').textContent='Logo Design is already in your cart, and your colors are saved with it.';return;}cart.push(IL);render();bump(this);$('pal_m').textContent='Added Logo Design with these colors.';};
+paintPal();
+{const h=location.hostname;if(h&&location.protocol==='https:'&&h.indexOf('translate.goog')<0)$('es_link').href='https://'+h.replace(/-/g,'--').replace(/\./g,'-')+'.translate.goog'+location.pathname+'?_x_tr_sl=en&_x_tr_tl=es&_x_tr_hl=es';else $('es_link').hidden=true;}
+
+function briefText(){const a=[['What you do',$('b_what').value],['Admire',$('b_like').value],['Vibe',$('b_vibe').value],['Avoid',$('b_avoid').value]].filter(x=>x[1].trim()).map(x=>x[0]+': '+x[1].trim());return a.length?a.join(' | '):'(none)';}
+async function sendSimple(subject,fields){const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(Object.assign({_subject:subject,_template:'table',_captcha:'false'},fields))});const d=await r.json().catch(()=>({}));if(!(r.ok&&(d.success===true||d.success==='true')))throw new Error(d.message||'failed');}
+let warnedTip='';
+$('tips_f').addEventListener('submit',async e=>{e.preventDefault();const em=$('tips_e').value.trim(),m=$('tips_m'),ep=emailProblem(em);
+if(ep&&(ep.hard||warnedTip!==em.toLowerCase())){m.textContent=ep.msg.replace('tap Send order again','tap the button again');m.className='pm bad';if(!ep.hard)warnedTip=em.toLowerCase();return;}
+const b=e.target.querySelector('button');b.disabled=true;m.textContent='One moment…';m.className='pm';
+try{await sendSimple('New checklist subscriber',{email:em});$('tips_list').hidden=false;m.textContent='Here it is! Scroll down.';m.className='pm ok';}catch(_){m.textContent='Couldn’t send that. Please try again.';m.className='pm bad';}b.disabled=false;});
+$('qt_f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('qt_m'),name=f.q_name.value.trim(),em=f.q_email.value.trim(),tx=f.q_text.value.trim(),ep=emailProblem(em);
+if(!name||!tx||(ep&&ep.hard)){m.textContent=!name||!tx?'Please add your name and what you need.':ep.msg;m.className='pm bad';return;}
+const b=f.querySelector('button');b.disabled=true;m.textContent='Sending…';m.className='pm';
+try{await sendSimple('Custom quote request',{name:name,email:em,budget:f.q_budget.value,request:tx});f.reset();m.textContent='Thank you! I’ll reply within a day.';m.className='pm ok';}catch(_){m.textContent='Couldn’t send that. Please email me instead.';m.className='pm bad';}b.disabled=false;});
+const CASES=[];/* {name:'',type:'',story:'',quote:'',who:''} */
+if(CASES.length){$('cases').hidden=false;$('cases_l').innerHTML=CASES.map(c=>'<div class="card"><h3>'+c.name+'</h3><p><b>'+c.type+'</b></p><p>'+c.story+'</p>'+(c.quote?'<blockquote>“'+c.quote+'”<br><small>'+c.who+'</small></blockquote>':'')+'</div>').join('');}
+const TT_VIDEOS=[];/* {t:'Video title',u:'https://www.tiktok.com/@you/video/123'} */
+if(TT_VIDEOS.length){$('tiktok').hidden=false;$('tt_l').innerHTML=TT_VIDEOS.map(v=>'<a class="card" href="'+v.u+'" target="_blank" rel="noopener"><h3>'+v.t+'</h3><p>Watch on TikTok</p></a>').join('');}
+$('qr_link').onclick=e=>{e.preventDefault();const b=$('qrbox');if(!b.hidden){b.hidden=true;return;}const u=location.href.split(/[?#]/)[0];b.innerHTML='<img alt="QR code for this website" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=10&data='+encodeURIComponent(u)+'"><br><small>Press and hold the picture to save it.</small>';b.hidden=false;};
 let sx=null;
 wv.addEventListener('touchstart',e=>{sx=e.target.closest('.wv-tabs,iframe')?null:e.touches[0].clientX;},{passive:true});
 wv.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>70)step(dx<0?1:-1);},{passive:true});
@@ -680,6 +825,9 @@ $('rv_list').innerHTML=REVIEWS.map((r,i)=>'<figure class="card quote rv" style="
 $('cmp').innerHTML='<table class="cmp"><thead><tr><th>Package</th><th>Price</th><th>You get</th><th>Good for</th><th></th></tr></thead><tbody>'+P.map((x,i)=>'<tr><td>'+x.n+'</td><td class="pr">$'+x.p+'</td><td>'+x.d+'</td><td>'+x.g+'</td><td><button class="add" data-i="'+i+'">Add</button></td></tr>').join('')+'</tbody></table>';
 $('fab').onclick=()=>$('open').click();
 const LOG=[
+{v:'2.3',d:'Nov 27, 2026',t:['New terms and privacy page, and a proper share image for links.','Optional brand brief in the order form, and a custom quote form.','Every order now gets an order number, and the thank-you page has a printable receipt and your personal referral code.','Free logo checklist, a QR code for this site, and a new article on logo costs.','Keyboard and screen reader improvements.']},
+{v:'2.2',d:'Nov 27, 2026',t:['Holiday sale with a countdown and code.','Add-ons in the cart: rush delivery, extra page, social media kit, brand color guide.','Free color palette tool in My work.','Your cart is saved if you leave and come back.','Message button, a free 10-minute chat, and a review form.','You now get a confirmation email after ordering, and there is a Spanish link in the footer.']},
+{v:'2.1',d:'Nov 27, 2026',t:['New package finder: answer a quick question and get a recommendation.','The cart suggests the bundle when it saves you money, and now accepts referral codes.','You can add the site to your phone’s home screen like an app.']},
 {v:'2.0',d:'Nov 24, 2026',t:['My work has a new look: a featured project with a slider that compares the rough idea to the final logo.','New Try your business name tool: type your name and see it in my styles, then order a logo like it.','Projects now sit in a bigger, more varied grid and are marked as concepts.']},
 {v:'1.9',d:'Nov 24, 2026',t:['The order form now checks your email address and catches common typos, so I can always reply to you.']},
 {v:'1.8',d:'Nov 24, 2026',t:['My work is now interactive: tap a project to open a mini example website, its logo and colors, and its design process.','Try each logo on a business card, T-shirt, or shop sign, and tap a color to copy it.','Filter my work by logos or websites, and order something like a project with one tap.']},

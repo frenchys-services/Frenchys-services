@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /approve.html
+Disallow: /status.html
+Sitemap: https://frenchys-services.github.io/sitemap.xml
